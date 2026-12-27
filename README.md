@@ -24,7 +24,7 @@ A lightweight Python toolset for merging PDF files.
 Install the required libraries:
 
 ```bash
-pip install PyPDF2 svglib reportlab
+pip install PyPDF2 Pillow svglib reportlab
 ```
 
 ## PDF_merger_all.py
@@ -49,12 +49,16 @@ Creates a new file named `merged_output.pdf` in the current working directory.
 
 ## PDF_merger.py
 
-Merge two specified PDF files into one. It expects both files to be present in the **current working directory**.
+Merge two inputs in command-line order. Each input can be a PDF or a raster
+image such as a PNG or JPEG. All pages of a PDF are included. An image adds
+one page, sized at one PDF point per pixel after applying its EXIF orientation.
 
 ### Usage
 
 ```bash
 python PDF_merger.py file1.pdf file2.pdf
+python PDF_merger.py "cover photo.jpg" report.pdf
+python PDF_merger.py front.png back.png
 ```
 
 ### Output
